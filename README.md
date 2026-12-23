@@ -1,19 +1,19 @@
 # Primeira Vaga
 
-MVP de assistente de empregabilidade. Login/cadastro com Supabase Auth, painel, editor de currículo com impressão em PDF e organização de candidaturas.
+Assistente de empregabilidade com três ferramentas: analisador de vagas, currículo com IA e otimizador de LinkedIn. O editor de currículo permite revisão, salvamento e impressão em PDF.
 
-## Desenvolvimento local
+## Desenvolvimento
+Copie `.env.example` para `.env.local`, preencha a URL e a chave publicável Supabase e execute `npm ci` e `npm run dev`.
 
-1. Copie `.env.example` para `.env.local` e preencha apenas URL e chave publicável do projeto Supabase.
-2. Execute `npm ci` e `npm run dev`.
-3. Acesse http://localhost:3000.
+A configuração server-side `OPENAI_API_KEY` (opcional) habilita a geração real de sugestões. `OPENAI_MODEL` pode substituir o modelo padrão. `SUPABASE_SECRET_KEY` é usado exclusivamente no servidor para reservar a cota antes de uma chamada de IA. Nunca versionar credenciais ou usar o prefixo NEXT_PUBLIC_ para segredos.
 
-## Produção
+## Dados e segurança
 
+- A comparação de vaga é uma análise textual local, não uma previsão de contratação.
+- O modo demonstração usa dados fictícios locais e resultados de IA explicitamente identificados como exemplos fixos.
+- Gerações reais exigem autenticação e consentimento do usuário. A cota inicial é 5 solicitações por usuário e 50 globais por dia UTC.
+- O editor mantém os dados reais do currículo no Supabase com RLS. A tabela legada de candidaturas é preservada, mas não é exibida.
+- A confirmação de cadastro e a recuperação de senha dependem da URL Configuration e do e-mail do Supabase.
+
+## Railway
 `npm ci`, `npm run build`, `npm start`.
-
-Configure a URL do aplicativo em Auth > URL Configuration no Supabase, incluindo a origem de produção e as origens locais autorizadas. A confirmação de cadastro e redefinição de senha dependem da configuração de envio de e-mail do projeto.
-
-O modo demonstração usa exclusivamente dados fictícios guardados no navegador. Dados reais são persistidos no Supabase por usuário, com RLS. Não exponha chaves secretas com o prefixo NEXT_PUBLIC_.
-
-O projeto ainda não implementa IA, pagamentos ou geração automática de currículos por vaga.
